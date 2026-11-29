@@ -40,7 +40,7 @@ fn extend_router(
     sentin8::shell::mount_policy_admin(
         // Projectors run on the Bus consumer task (design §4.1). The HTTP
         // router exposes the ledger query API (trades/orders/bust - RLS-scoped)
-        // + health; admin/RFW data endpoints alias the same handlers.
+        // + health; admin/SDUI data endpoints alias the same handlers.
         app.route("/v1/trades", axum::routing::get(handlers::list_trades))
             .route("/v1/trades/bust", axum::routing::post(handlers::bust_trade))
             .route("/v1/orders", axum::routing::get(handlers::list_orders))

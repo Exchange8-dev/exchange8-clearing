@@ -269,12 +269,12 @@ sequenceDiagram
     end
 ```
 
-### Request family: admin RFW / query API
+### Request family: admin SDUI / query API
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant UI as Sentin8:Dash (RFW renderer)
+    participant UI as Sentin8:Dash (SDUI renderer)
     participant RT as axum router
     participant SH as Shield
     participant PG as clearing tables

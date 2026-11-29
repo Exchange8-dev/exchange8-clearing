@@ -85,7 +85,7 @@ graph TD
     API --> LEDGER
 ```
 
-The HTTP router exposes the ledger query API and the bust endpoint; admin/RFW
+The HTTP router exposes the ledger query API and the bust endpoint; admin/SDUI
 data endpoints (`/v1/admin/trades`, `/v1/admin/orders`) alias the same
 handlers, and the platform Shield admin API is mounted by the shell.
 
@@ -168,7 +168,7 @@ handlers, and the platform Shield admin API is mounted by the shell.
   unit-tested as pure modules, but the Bus consumer task, drop FIX sessions,
   lending-feed adapter, and Cron purge proxy-back wiring are not yet driven
   from `main.rs` - the runtime currently serves the HTTP ledger API only.
-- **RFW UI endpoints.** Registration declares the `drops`, `trades`, and
+- **SDUI UI endpoints.** Registration declares the `drops`, `trades`, and
   `orders` admin pages (`/v1/admin/ui/...`), but no UI-definition handlers
   are mounted in the router yet; only the data endpoints are live.
 - **Locate persistence.** The locate ledger is in-core only; no locate table

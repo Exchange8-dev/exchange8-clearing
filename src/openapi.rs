@@ -93,7 +93,7 @@ crate::openapi::w::clearing_health,
     security(),
     tags(
         (name = "clearing", description = "Exchange8:Clearing"),
-        (name = "exchange8-admin", description = "Exchange8 admin surface (RFW)"),
+        (name = "exchange8-admin", description = "Exchange8 admin surface (SDUI)"),
         (name = "policy", description = "Shield policy administration (shared surface)"),
     ),
 )]
