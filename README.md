@@ -1,7 +1,6 @@
 # Exchange8:Clearing
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/clearing)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 
@@ -37,7 +36,7 @@ Exchange8:Regulatory.
 
 ## 3. Architecture & High-Level Design
 
-The service is a Rust axum binary built on the shared platform shell
+The service is an HTTP binary built on the shared platform shell
 (`sentin8::shell`): registration (`--print-registration`), the
 `EXCHANGE8_CLEARING_DATABASE_URL` pool, the `/v1/health` endpoint, the Shield
 drain. Domain logic lives in pure modules (projectors, locate ledger, drop
@@ -121,7 +120,7 @@ handlers, and the platform Shield admin API is mounted by the shell.
   change-data-capture process - risks ledger/event divergence or adds
   infrastructure the platform already provides.
 - **Pure-core projectors with a thin shell.** All projection, pairing, locate,
-  fan-out, and bust logic is deterministic, dependency-free Rust
+  fan-out, and bust logic is deterministic, dependency-free in-process
   (`services/clearing/src/projector.rs`, `locate.rs`, `drop_copy.rs`);
   persistence, token handling, and event transport stay in the shell. This
   makes replay and golden tests DB-free and keeps the DB layer auditable.
